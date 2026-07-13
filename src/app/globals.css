@@ -1,26 +1,465 @@
 @import "tailwindcss";
 
+/* ============================================================================
+   PREMIUM 3D KIT — DESIGN TOKENS (single source of truth)
+   Reskin the entire site by editing the values in :root below.
+   Architecture: primitives -> semantic -> component tokens.
+   ========================================================================== */
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* --- Primitive scale: neutrals (cool near-black ramp) --- */
+  --ink-950: #08080c;
+  --ink-900: #0c0c12;
+  --ink-850: #101018;
+  --ink-800: #16161f;
+  --ink-700: #1d1d28;
+  --ink-600: #2a2a38;
+  --ink-500: #3a3a4a;
+  --ink-400: #7e7e8c; /* 'dim' tier — tuned to >=4.5:1 on --background for AA */
+  --ink-300: #9a9aa6;
+  --ink-200: #c9c9d2;
+  --ink-100: #e8e8ee;
+  --ink-050: #f4f4f6;
+
+  /* --- Primitive scale: brand (electric blue -> deep azure, cyan glow) --- */
+  --brand-400: #5fa8ff;
+  --brand-500: #2f80ff; /* signature accent */
+  --brand-600: #1f6bf0;
+  --brand-700: #1d4ed8; /* deep azure anchor */
+  --glow-400: #22d3ee; /* cyan secondary / glow */
+  --glow-500: #0ea5e9;
+
+  /* --- Semantic: surfaces --- */
+  --background: var(--ink-950);
+  --surface: var(--ink-850);
+  --surface-2: var(--ink-800);
+  --surface-3: var(--ink-700);
+  --elevated: var(--ink-900);
+
+  /* --- Semantic: text --- */
+  --foreground: var(--ink-050);
+  --muted: var(--ink-300);
+  --dim: var(--ink-400);
+
+  /* --- Semantic: brand --- */
+  --accent: var(--brand-500);
+  --accent-strong: var(--brand-700);
+  --accent-contrast: #ffffff;
+  --glow: var(--glow-400);
+
+  /* --- Semantic: lines & glass --- */
+  --border: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.14);
+  --glass-bg: rgba(255, 255, 255, 0.045);
+  --glass-bg-strong: rgba(255, 255, 255, 0.08);
+  --glass-border: rgba(255, 255, 255, 0.12);
+
+  /* --- State semantics --- */
+  --success: #34d399;
+  --warning: #fbbf24;
+  --danger: #f87171;
+  --info: var(--glow-400);
+
+  /* --- Component: gradients --- */
+  /* Brand gradient starts at brand-600 so white text clears AA (~6.7:1). */
+  --gradient-brand: linear-gradient(135deg, var(--brand-600), var(--brand-700));
+  --gradient-glow: linear-gradient(135deg, var(--brand-500), var(--glow-400));
+  --gradient-text: linear-gradient(180deg, #ffffff 0%, #b7b7c9 100%);
+
+  /* --- Component: elevation (premium layered shadows, dark-tuned) --- */
+  --shadow-sm:
+    0 1px 1px -0.5px rgba(0, 0, 0, 0.4), 0 2px 4px -1px rgba(0, 0, 0, 0.3);
+  --shadow-md:
+    0 2px 4px -1px rgba(0, 0, 0, 0.4), 0 8px 16px -4px rgba(0, 0, 0, 0.4),
+    0 16px 32px -8px rgba(0, 0, 0, 0.35);
+  --shadow-lg:
+    0 4px 8px -2px rgba(0, 0, 0, 0.45), 0 16px 32px -8px rgba(0, 0, 0, 0.45),
+    0 32px 64px -16px rgba(0, 0, 0, 0.4);
+  --shadow-glow: 0 0 0 1px rgba(47, 128, 255, 0.2),
+    0 8px 40px -8px rgba(47, 128, 255, 0.5);
+  --shadow-inset-top: inset 0 1px 0 0 rgba(255, 255, 255, 0.08);
+
+  /* --- Component: radii --- */
+  --radius-sm: 10px;
+  --radius: 16px;
+  --radius-lg: 22px;
+  --radius-xl: 28px;
+  --radius-pill: 9999px;
+
+  /* --- Layout --- */
+  --container: 1280px;
+  --container-wide: 1440px;
+
+  /* --- Motion (durations + easings) --- */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out-soft: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-fast: 200ms;
+  --dur: 400ms;
+  --dur-slow: 700ms;
 }
 
+/* ============================================================================
+   TAILWIND v4 THEME BRIDGE — exposes tokens as utilities (bg-surface, etc.)
+   ========================================================================== */
 @theme inline {
   --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-surface-3: var(--surface-3);
+  --color-elevated: var(--elevated);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-muted: var(--muted);
+  --color-dim: var(--dim);
+  --color-accent: var(--accent);
+  --color-accent-strong: var(--accent-strong);
+  --color-glow: var(--glow);
+  --color-border: var(--border);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-danger: var(--danger);
+
+  --radius-sm: var(--radius-sm);
+  --radius-DEFAULT: var(--radius);
+  --radius-lg: var(--radius-lg);
+  --radius-xl: var(--radius-xl);
+
+  --font-sans: var(--font-geist-sans), system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+
+  --container-page: var(--container);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* ============================================================================
+   BASE
+   ========================================================================== */
+* {
+  border-color: var(--border);
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+/* Lenis owns scrolling while active — CSS smooth scroll fights it and can
+   stall the wheel. Disable native smoothing whenever Lenis is running. */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-geist-sans), system-ui, sans-serif;
+  font-feature-settings: "ss01", "cv01", "cv11";
+  overflow-x: hidden;
+}
+
+::selection {
+  background: rgba(47, 128, 255, 0.32);
+  color: #fff;
+}
+
+/* Ambient grain + radial depth helpers */
+.bg-grain::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.4;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
+}
+
+/* ============================================================================
+   COMPONENT UTILITY CLASSES
+   ========================================================================== */
+.container-page {
+  width: 100%;
+  max-width: var(--container);
+  margin-inline: auto;
+  padding-inline: 1.5rem;
+}
+@media (min-width: 768px) {
+  .container-page {
+    padding-inline: 2rem;
+  }
+}
+
+.glass {
+  position: relative;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.09) 0%,
+    rgba(255, 255, 255, 0.025) 48%,
+    rgba(255, 255, 255, 0.015) 100%
+  );
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.14),
+    inset 0 -1px 0 0 rgba(0, 0, 0, 0.18),
+    0 10px 30px -12px rgba(0, 0, 0, 0.5);
+}
+
+.glass-strong {
+  position: relative;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.14) 0%,
+    rgba(255, 255, 255, 0.05) 50%,
+    rgba(255, 255, 255, 0.03) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(30px) saturate(190%);
+  -webkit-backdrop-filter: blur(30px) saturate(190%);
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.22),
+    inset 0 -1px 0 0 rgba(0, 0, 0, 0.22),
+    0 14px 44px -14px rgba(0, 0, 0, 0.55);
+}
+
+/* Top rim-light: a masked gradient hairline, bright at the top edge, fading down.
+   This is the tell of premium frosted glass — light catching the upper edge. */
+.glass::before,
+.glass-strong::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.55),
+    rgba(255, 255, 255, 0.08) 38%,
+    rgba(255, 255, 255, 0) 72%
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+/* ----------------------------------------------------------------------------
+   Apple-style navigation glass.
+   Unlike .glass (a white wash), this uses an OPAQUE DARK TINT so foreground
+   text keeps a reliable contrast ratio over any background — bright hero,
+   imagery, or dark sections alike. This is what makes it pass WCAG AA while
+   still reading as frosted Apple glass.
+   ---------------------------------------------------------------------------- */
+.glass-nav {
+  position: relative;
+  background: linear-gradient(
+    180deg,
+    rgba(14, 14, 20, 0.72) 0%,
+    rgba(9, 9, 14, 0.62) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.12),
+    0 8px 30px -12px rgba(0, 0, 0, 0.6);
+}
+
+.glass-nav-scrolled {
+  background: linear-gradient(
+    180deg,
+    rgba(12, 12, 18, 0.86) 0%,
+    rgba(8, 8, 12, 0.8) 100%
+  );
+  border-color: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(28px) saturate(190%);
+  -webkit-backdrop-filter: blur(28px) saturate(190%);
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.14),
+    0 14px 40px -14px rgba(0, 0, 0, 0.7);
+}
+
+/* Frosted top rim-light — the Apple "lit upper edge" tell. */
+.glass-nav::before,
+.glass-nav-scrolled::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.4),
+    rgba(255, 255, 255, 0.04) 45%,
+    rgba(255, 255, 255, 0) 75%
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  /* No backdrop-filter support: fall back to a solid, fully-readable surface. */
+  .glass-nav,
+  .glass-nav-scrolled {
+    background: rgba(10, 10, 16, 0.95);
+  }
+}
+
+.card {
+  background: linear-gradient(
+    180deg,
+    var(--surface-2) 0%,
+    var(--surface) 100%
+  );
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md), var(--shadow-inset-top);
+}
+
+.text-gradient {
+  background: var(--gradient-text);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.text-gradient-brand {
+  background: var(--gradient-glow);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.accent-ring {
+  box-shadow: var(--shadow-glow);
+}
+
+/* Animated radial glow used behind hero / CTA */
+.aurora {
+  background:
+    radial-gradient(60% 60% at 50% 38%, rgba(47, 128, 255, 0.26), transparent 70%),
+    radial-gradient(50% 50% at 82% 62%, rgba(34, 211, 238, 0.18), transparent 70%),
+    radial-gradient(42% 42% at 18% 72%, rgba(29, 78, 216, 0.22), transparent 70%);
+}
+
+/* Hairline divider that fades at the edges */
+.hairline {
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--border-strong) 20%,
+    var(--border-strong) 80%,
+    transparent
+  );
+}
+
+/* Marquee */
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+.animate-marquee {
+  animation: marquee var(--marquee-duration, 32s) linear infinite;
+}
+
+/* Slow spin for ambient orbital elements */
+@keyframes spin-slow {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.animate-spin-slow {
+  animation: spin-slow var(--spin-duration, 28s) linear infinite;
+}
+
+/* Shimmer sweep for skeletons / shiny text */
+@keyframes shimmer {
+  100% {
+    transform: translateX(100%);
+  }
+}
+.shimmer {
+  position: relative;
+  overflow: hidden;
+}
+.shimmer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.08),
+    transparent
+  );
+  animation: shimmer 2s infinite;
+}
+
+/* Scroll-driven sticky helper */
+.sticky-screen {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+}
+
+/* Frame-sequence section heights (desktop -> tablet -> mobile).
+   Kept moderate so the pinned hero releases quickly — a long stage reads as
+   "stuck in the header" because the canvas stays pinned while you scroll. */
+.scroll-stage {
+  height: 260vh;
+}
+@media (max-width: 1024px) {
+  .scroll-stage {
+    height: 240vh;
+  }
+}
+@media (max-width: 768px) {
+  .scroll-stage {
+    height: 220vh;
+  }
+}
+
+/* ============================================================================
+   ACCESSIBILITY — reduced motion
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Focus ring — visible, on-brand, never removed */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 4px;
 }
